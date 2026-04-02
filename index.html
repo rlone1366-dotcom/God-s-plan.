@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  margin: 0;
+  background: black;
+  font-family: monospace;
+  color: cyan;
+  overflow: hidden;
+}
+
+/* Loading */
+#loading {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+}
+
+/* Screen */
+#screen {
+  padding: 10px;
+  display: none;
+}
+
+/* Cursor */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background: cyan;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="loading">Initializing System...</div>
+<div id="screen"></div>
+
+<script>
+let loading = document.getElementById("loading");
+let screen = document.getElementById("screen");
+
+// ✅ Check if already opened
+if (localStorage.getItem("opened")) {
+  loading.style.display = "none";
+  screen.style.display = "block";
+  screen.innerHTML = "<h2>System Already Accessed</h2>";
+} else {
+
+  localStorage.setItem("opened", "true");
+
+  // Loading steps
+  setTimeout(() => loading.innerText = "Connecting to secure server...", 1500);
+  setTimeout(() => loading.innerText = "Bypassing security...", 3000);
+  setTimeout(() => loading.innerText = "Transferring data...", 4500);
+
+  setTimeout(() => {
+    loading.style.display = "none";
+    screen.style.display = "block";
+    startSystem();
+  }, 6000);
+}
+
+// Typing
+function typeLine(text, callback) {
+  let i = 0;
+  let p = document.createElement("p");
+  screen.appendChild(p);
+
+  function type() {
+    if (i < text.length) {
+      p.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 30);
+    } else {
+      if (callback) callback();
+    }
+  }
+  type();
+}
+
+// Random text
+function randomText(length) {
+  let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let txt = "";
+  for (let i = 0; i < length; i++) {
+    txt += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return txt;
+}
+
+// Start system
+function startSystem() {
+  typeLine("Access granted.", () => {
+    typeLine("Initializing modules...", () => {
+      generateLines();
+    });
+  });
+}
+
+// Generate lines
+function generateLines() {
+  setInterval(() => {
+    let p = document.createElement("p");
+
+    let size = Math.random() * 15 + 12;
+    p.style.fontSize = size + "px";
+
+    p.style.color = "rgb(0, " + (150 + Math.random()*100) + ", 255)";
+    p.innerText = randomText(25);
+
+    screen.appendChild(p);
+
+    let cursor = document.createElement("span");
+    cursor.className = "cursor";
+    p.appendChild(cursor);
+
+    window.scrollTo(0, document.body.scrollHeight);
+
+    if (screen.children.length > 150) {
+      screen.removeChild(screen.children[0]);
+    }
+
+  }, 50);
+}
+</script>
+
+</body>
+  </html>
